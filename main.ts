@@ -13,6 +13,10 @@ const chars = [...EXCUSE].length;
 if (chars < 1 || chars > 140) {
   throw new Error(`excuse must be 1-140 chars, got ${chars}`);
 }
+// The entry must be a single line — reject any newline outright.
+if (EXCUSE.includes("\n") || EXCUSE.includes("\r")) {
+  throw new Error("excuse must be a single line, no newline allowed");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
