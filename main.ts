@@ -8,6 +8,10 @@ const EXCUSE =
   "i'm not late — in another universe, i'm already there, having coffee and wondering where everyone is";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const chars = [...EXCUSE].length;
+if (chars < 1 || chars > 140) {
+  throw new Error(`excuse must be 1-140 chars, got ${chars}`);
+}
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), EXCUSE, "utf8");
 console.log(EXCUSE);
